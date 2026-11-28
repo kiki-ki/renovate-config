@@ -12,5 +12,13 @@
   "lockFileMaintenance": {
     "enabled": false
   },
-  "postUpdateOptions": ["gomodTidy"]
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Actions run in CI, so a passing CI shows that a major update works.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["major"],
+      "automerge": true
+    }
+  ]
 }
