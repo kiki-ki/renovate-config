@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>kiki-ki/renovate-config"],
+  "packageRules": [
+    {
+      "description": "GHCR has no release timestamps, so the age check would hold this image forever. The validator job runs with no token.",
+      "matchDepNames": ["ghcr.io/renovatebot/renovate"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    }
+  ]
+}

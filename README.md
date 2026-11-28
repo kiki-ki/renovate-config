@@ -4,7 +4,7 @@ Shared [Renovate](https://docs.renovatebot.com/) preset for kiki-ki's repositori
 
 ## Usage
 
-Add `.github/renovate.json` to a repository and install the Mend Renovate app on it:
+Install the Mend Renovate app on the repository and add `.github/renovate.json`:
 
 ```json
 {
@@ -13,15 +13,8 @@ Add `.github/renovate.json` to a repository and install the Mend Renovate app on
 }
 ```
 
-## Policy
+The preset automerges minor and patch updates, so the repository must require its CI checks in branch protection.
 
-- Updates are opened on weekends (Asia/Tokyo), with all minor and patch updates grouped into one PR.
-- A release is not proposed until it is 3 days old, so a hijacked release has time to be caught and pulled.
-- Minor and patch updates are automerged, so a repository using this preset must require its CI in branch protection. Major updates wait for a manual merge.
-- Lock file maintenance is off: in mise it bumps every tool, majors included, in one PR. mise tools pinned to `latest` are still updated one by one through `mise.lock`.
+## Notes
 
-## Validating changes
-
-```sh
-npx --yes --package renovate@<version> -- renovate-config-validator --strict default.json
-```
+- Lock file maintenance is off because in mise it bumps every tool, majors included, in one PR. mise tools set to `latest` are still updated one by one through `mise.lock`.

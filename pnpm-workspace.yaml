@@ -1,0 +1,12 @@
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Published from a branch without provenance enabled, not a takeover: https://github.com/yarnpkg/berry/issues/7182
+  - '@yarnpkg/libzip@3.2.2'
+trustPolicyExcludePrune: true
+allowBuilds:
+  # Renovate validates regexes with it; the prebuilt binary is checked against hashes in its package.json
+  re2: true
+  core-js-pure: false
+  dtrace-provider: false
+  protobufjs: false
