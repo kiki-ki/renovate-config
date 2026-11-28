@@ -10,13 +10,19 @@ permissions: {}
 jobs:
   validate:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/renovatebot/renovate:44.261.2@sha256:1022cef9c87acb3a6fb6c00dd112cbcac2c86a2928975bc8949b8d5e9aba56b1
-      # The image's default user cannot write the workspace that Actions mounts
-      options: --user root
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile
       - name: Validate the preset and this repository's config
-        run: renovate-config-validator --strict --no-global default.json .github/renovate.json
+        run: pnpm exec renovate-config-validator --strict --no-global default.json .github/renovate.json
+
+  status-check:
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [validate]
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
