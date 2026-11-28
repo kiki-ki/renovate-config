@@ -20,8 +20,6 @@ Add `.github/renovate.json` to a repository and install the Mend Renovate app on
 - Minor and patch updates are automerged, so a repository using this preset must require its CI in branch protection. Major updates wait for a manual merge.
 - Lock file maintenance is off: in mise it bumps every tool, majors included, in one PR. mise tools pinned to `latest` are still updated one by one through `mise.lock`.
 
-## Validating changes
+## Validation
 
-```sh
-npx --yes --package renovate@<version> -- renovate-config-validator --strict default.json
-```
+CI runs `renovate-config-validator` from the official Renovate image, pinned by digest, so the validator and its dependencies cannot change between runs. Renovate updates that image like any other dependency.
