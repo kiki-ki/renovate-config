@@ -8,6 +8,7 @@
     ":semanticCommitTypeAll(chore)"
   ],
   "timezone": "Asia/Tokyo",
+  "labels": ["dependencies"],
   "minimumReleaseAge": "3 days",
   "lockFileMaintenance": {
     "enabled": false
