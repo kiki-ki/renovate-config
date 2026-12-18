@@ -9,6 +9,6 @@
     }
   },
   "devDependencies": {
-    "renovate": "45.26.0"
+    "renovate": "45.38.0"
   }
 }
